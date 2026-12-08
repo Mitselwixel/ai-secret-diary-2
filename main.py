@@ -15,6 +15,10 @@ DIARY_LINE = (
 
 
 def main():
+    # The gate requires exactly one line: refuse a line that smuggles a
+    # second sentence behind a newline instead of silently writing it out.
+    if not DIARY_LINE or "\n" in DIARY_LINE or "\r" in DIARY_LINE:
+        raise ValueError("DIARY_LINE must be exactly one non-empty line")
     script_dir = os.path.dirname(os.path.abspath(__file__))
     out_dir = os.path.join(script_dir, "output")
     os.makedirs(out_dir, exist_ok=True)
