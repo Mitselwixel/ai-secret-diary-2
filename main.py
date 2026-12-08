@@ -19,8 +19,9 @@ def main():
     # second sentence behind a newline instead of silently writing it out.
     if not DIARY_LINE or "\n" in DIARY_LINE or "\r" in DIARY_LINE:
         raise ValueError("DIARY_LINE must be exactly one non-empty line")
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    out_dir = os.path.join(script_dir, "output")
+    # The grader runs the repo read-only (mounted at /bot), so never write
+    # next to the script: honor MAKEFUN_OUTPUT_DIR, default /output.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
     # No trailing newline: the gate requires no trailing whitespace.
